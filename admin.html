@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodExpress Admin Panel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-user-cog"></i>
+                <span>FoodExpress Admin</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> Back to App</a>
+                <a href="#" id="admin-logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="admin-container">
+        <div class="admin-header">
+            <h1><i class="fas fa-tachometer-alt"></i> Dashboard</h1>
+            <button class="btn btn-primary" id="refresh-btn">
+                <i class="fas fa-sync-alt"></i> Refresh
+            </button>
+        </div>
+
+        <div class="admin-stats">
+            <div class="stat-card">
+                <h4>Total Orders</h4>
+                <div class="value" id="total-orders">0</div>
+            </div>
+            <div class="stat-card">
+                <h4>Pending Orders</h4>
+                <div class="value" id="pending-orders">0</div>
+            </div>
+            <div class="stat-card">
+                <h4>Today's Revenue</h4>
+                <div class="value" id="today-revenue">$0.00</div>
+            </div>
+            <div class="stat-card">
+                <h4>Total Customers</h4>
+                <div class="value" id="total-customers">0</div>
+            </div>
+        </div>
+
+        <div class="admin-tabs">
+            <button class="tab-btn active" data-tab="orders">Orders</button>
+            <button class="tab-btn" data-tab="menu">Menu Items</button>
+            <button class="tab-btn" data-tab="restaurants">Restaurants</button>
+            <button class="tab-btn" data-tab="customers">Customers</button>
+            <button class="tab-btn" data-tab="analytics">Analytics</button>
+        </div>
+
+        <!-- Orders Tab -->
+        <div class="tab-content active" id="orders-tab">
+            <div class="admin-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Items</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orders-table">
+                        <!-- Dynamic content -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Menu Items Tab -->
+        <div class="tab-content" id="menu-tab">
+            <div class="admin-form">
+                <h3>Add New Menu Item</h3>
+                <form id="add-item-form">
+                    <div class="form-group">
+                        <label for="item-name">Item Name</label>
+                        <input type="text" id="item-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="item-description">Description</label>
+                        <textarea id="item-description" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="item-price">Price ($)</label>
+                        <input type="number" id="item-price" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="item-category">Category</label>
+                        <select id="item-category" required>
+                            <option value="pizza">Pizza</option>
+                            <option value="burger">Burger</option>
+                            <option value="asian">Asian</option>
+                            <option value="dessert">Dessert</option>
+                            <option value="drinks">Drinks</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="item-restaurant">Restaurant</label>
+                        <input type="text" id="item-restaurant" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="item-image">Image URL</label>
+                        <input type="url" id="item-image" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Add Item
+                        </button>
+                        <button type="reset" class="btn btn-secondary">Clear</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="admin-table" style="margin-top: 2rem;">
+                <h3>Current Menu Items</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Restaurant</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="menu-items-table">
+                        <!-- Dynamic content -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Restaurants Tab -->
+        <div class="tab-content" id="restaurants-tab">
+            <div class="admin-form">
+                <h3>Add New Restaurant</h3>
+                <form id="add-restaurant-form">
+                    <div class="form-group">
+                        <label for="restaurant-name">Restaurant Name</label>
+                        <input type="text" id="restaurant-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="restaurant-cuisine">Cuisine Type</label>
+                        <input type="text" id="restaurant-cuisine" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="restaurant-rating">Rating</label>
+                        <input type="number" id="restaurant-rating" min="0" max="5" step="0.1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="restaurant-delivery">Delivery Time</label>
+                        <input type="text" id="restaurant-delivery" placeholder="e.g., 20-30 min" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="restaurant-image">Image URL</label>
+                        <input type="url" id="restaurant-image" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Add Restaurant
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Customers Tab -->
+        <div class="tab-content" id="customers-tab">
+            <div class="admin-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Customer ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Total Orders</th>
+                            <th>Total Spent</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customers-table">
+                        <!-- Dynamic content -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Analytics Tab -->
+        <div class="tab-content" id="analytics-tab">
+            <div class="analytics-content">
+                <h3>Sales Overview</h3>
+                <div class="chart-container">
+                    <canvas id="salesChart"></canvas>
+                </div>
+                <div class="analytics-grid">
+                    <div class="stat-card">
+                        <h4>Best Selling Item</h4>
+                        <div class="value" id="best-item">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Busiest Time</h4>
+                        <div class="value" id="busy-time">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Avg Order Value</h4>
+                        <div class="value" id="avg-order">$0.00</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
