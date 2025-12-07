@@ -40,3 +40,40 @@ A fully functional Progressive Web App (PWA) for food delivery with admin panel.
 Simply open `index.html` in a modern web browser.
 
 ## File Structure
+food-delivery-app/
+├──index.html          # Main application
+├──admin.html         # Admin panel
+├──styles.css         # All styles
+├──app.js            # Main application logic
+├──admin.js          # Admin panel logic
+├──firebase-config.js # Firebase configuration
+├──service-worker.js  # PWA service worker
+├──manifest.json     # PWA manifest
+└──README.md        # Documentation
+
+## PWA Features
+- Installable on mobile/desktop
+- Offline functionality
+- Push notifications
+- Fast loading
+- App-like experience
+
+## Browser Support
+- Chrome 50+
+- Firefox 48+
+- Safari 11.1+
+- Edge 17+
+
+## License
+MIT License - Free to use and modify
+
+## Credits
+- Icons: Icons8
+- Images: Unsplash
+- Fonts: Font Awesome
+- Framework: Pure HTML/CSS/JS
+- Backend: Firebase (optional)
+
+## Support
+For issues or questions, please check the GitHub repository issues section.
+```
