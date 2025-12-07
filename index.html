@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodExpress - Food Delivery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="https://img.icons8.com/color/96/food.png" type="image/x-icon">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                <span>FoodExpress</span>
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="active"><i class="fas fa-home"></i> Home</a>
+                <a href="#menu"><i class="fas fa-burger"></i> Menu</a>
+                <a href="#cart"><i class="fas fa-shopping-cart"></i> Cart <span id="cart-count">0</span></a>
+                <a href="#orders"><i class="fas fa-history"></i> Orders</a>
+                <a href="admin.html"><i class="fas fa-user-cog"></i> Admin</a>
+                <div class="user-menu">
+                    <i class="fas fa-user-circle"></i>
+                    <div class="dropdown">
+                        <a href="#profile">Profile</a>
+                        <a href="#settings">Settings</a>
+                        <a href="#" id="logout">Logout</a>
+                    </div>
+                </div>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <a href="#home"><i class="fas fa-home"></i> Home</a>
+        <a href="#menu"><i class="fas fa-burger"></i> Menu</a>
+        <a href="#cart"><i class="fas fa-shopping-cart"></i> Cart</a>
+        <a href="#orders"><i class="fas fa-history"></i> Orders</a>
+        <a href="admin.html"><i class="fas fa-user-cog"></i> Admin</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Delicious Food Delivered to Your Doorstep</h1>
+            <p>Order from the best restaurants in town. Fast delivery, fresh meals.</p>
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Search for food, restaurants...">
+                <button id="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Delicious Food">
+        </div>
+    </section>
+
+    <!-- Featured Restaurants -->
+    <section class="restaurants">
+        <h2>Featured Restaurants</h2>
+        <div class="restaurant-grid" id="restaurant-list">
+            <!-- Dynamic content -->
+        </div>
+    </section>
+
+    <!-- Food Categories -->
+    <section class="categories">
+        <h2>Categories</h2>
+        <div class="category-grid">
+            <div class="category-item" data-category="pizza">
+                <img src="https://img.icons8.com/color/96/pizza.png" alt="Pizza">
+                <span>Pizza</span>
+            </div>
+            <div class="category-item" data-category="burger">
+                <img src="https://img.icons8.com/color/96/hamburger.png" alt="Burgers">
+                <span>Burgers</span>
+            </div>
+            <div class="category-item" data-category="asian">
+                <img src="https://img.icons8.com/color/96/noodles.png" alt="Asian">
+                <span>Asian</span>
+            </div>
+            <div class="category-item" data-category="dessert">
+                <img src="https://img.icons8.com/color/96/cupcake.png" alt="Desserts">
+                <span>Desserts</span>
+            </div>
+            <div class="category-item" data-category="drinks">
+                <img src="https://img.icons8.com/color/96/cocktail.png" alt="Drinks">
+                <span>Drinks</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Items -->
+    <section id="menu" class="menu">
+        <h2>Popular Dishes</h2>
+        <div class="menu-grid" id="menu-items">
+            <!-- Dynamic content -->
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h3><i class="fas fa-shopping-cart"></i> Your Cart</h3>
+                <span class="close-cart">&times;</span>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <!-- Dynamic cart items -->
+            </div>
+            <div class="cart-summary">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cart-total">$0.00</span>
+                </div>
+                <button id="checkout-btn" class="checkout-btn">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="checkout-modal" id="checkout-modal">
+        <div class="checkout-content">
+            <div class="checkout-header">
+                <h3>Checkout</h3>
+                <span class="close-checkout">&times;</span>
+            </div>
+            <form id="checkout-form">
+                <input type="text" placeholder="Full Name" required>
+                <input type="text" placeholder="Address" required>
+                <input type="tel" placeholder="Phone Number" required>
+                <textarea placeholder="Delivery Instructions"></textarea>
+                <select id="payment-method">
+                    <option value="cash">Cash on Delivery</option>
+                    <option value="card">Credit Card</option>
+                    <option value="mobile">Mobile Payment</option>
+                </select>
+                <button type="submit">Place Order</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Order Confirmation -->
+    <div class="order-confirmation" id="order-confirmation">
+        <div class="confirmation-content">
+            <i class="fas fa-check-circle"></i>
+            <h3>Order Placed Successfully!</h3>
+            <p>Your order will be delivered in 30-45 minutes</p>
+            <button id="confirm-ok">OK</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>FoodExpress</h4>
+                <p>Delivering happiness since 2024</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="#home">Home</a>
+                <a href="#menu">Menu</a>
+                <a href="#cart">Cart</a>
+                <a href="#orders">Orders</a>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p><i class="fas fa-phone"></i> +1 234 567 890</p>
+                <p><i class="fas fa-envelope"></i> support@foodexpress.com</p>
+            </div>
+            <div class="footer-section">
+                <h4>Download App</h4>
+                <div class="app-buttons">
+                    <button class="app-btn" id="install-pwa">
+                        <i class="fas fa-download"></i> Install App
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 FoodExpress. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="app.js"></script>
+    <script src="firebase-config.js"></script>
+</body>
+</html>
